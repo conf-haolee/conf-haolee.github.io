@@ -6,7 +6,7 @@
   <meta charset="utf-8">
   <!-- SEO相关 -->
   
-  <link rel="canonical" href="https://www.cvhao.top/2026/02/10/camera-fov-working-distance/"/>
+  <link rel="canonical" href="https://conf-haolee.github.io/2026/02/10/camera-fov-working-distance/"/>
   <!-- 渲染优化 -->
     <meta http-equiv='x-dns-prefetch-control' content='on' />
       <link rel='dns-prefetch' href='https://unpkg.com'>
@@ -30,7 +30,7 @@
     <link rel="shortcut icon" type='image/x-icon' href="https://raw.githubusercontent.com/conf-haolee/Images/master/PicGoImg/202407301054671.ico">
   <link rel="preload" href="/css/style.css" as="style">
   <link rel="preload" href="https://unpkg.com/volantis-static@0.0.1660614606622/media/fonts/VarelaRound/VarelaRound-Regular.ttf" as="font" type="font/ttf" crossorigin="anonymous">
-<link rel="preload" href="font/Microsoft YaHei.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+<link rel="preload" href="https://unpkg.com/volantis-static@0.0.1660614606622/media/fonts/UbuntuMono/UbuntuMono-Regular.ttf" as="font" type="font/ttf" crossorigin="anonymous">
 
   <!-- feed -->
   <!-- 页面元数据 -->
@@ -42,13 +42,13 @@
   
 <meta property="og:type" content="article">
 <meta property="og:title" content="机器视觉：相机视野（FOV）与工作距离（WD）计算指南">
-<meta property="og:url" content="https://www.cvhao.top/2026/02/10/camera-fov-working-distance/index.html">
+<meta property="og:url" content="https://conf-haolee.github.io/2026/02/10/camera-fov-working-distance/index.html">
 <meta property="og:site_name" content="cvhao&#39;s library">
 <meta property="og:description" content="面向视觉工程师的实用笔记：从光学原理 → 工程公式 → 实际项目计算">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png">
 <meta property="article:published_time" content="2026-02-09T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-09-08T07:10:31.659Z">
+<meta property="article:modified_time" content="2026-12-25T09:01:03.174Z">
 <meta property="article:author" content="haolee">
 <meta property="article:tag" content="机器视觉">
 <meta property="article:tag" content="调试">
@@ -134,7 +134,7 @@ body {
   background-color: var(--color-site-body);
   text-rendering: optimizelegibility;
   -webkit-tap-highlight-color: rgba(0,0,0,0);
-  line-height: 1.5;
+  line-height: 1.6;
   -webkit-text-size-adjust: 100%;
   -ms-text-size-adjust: 100%;
 }
@@ -873,8 +873,8 @@ button {
   }
 }
 @font-face {
-  font-family: 'Microsoft YaHei';
-  src: url("font/Microsoft YaHei.ttf");
+  font-family: 'UbuntuMono';
+  src: url("https://unpkg.com/volantis-static@0.0.1660614606622/media/fonts/UbuntuMono/UbuntuMono-Regular.ttf");
   font-weight: 'normal';
   font-style: 'normal';
   font-display: swap;
@@ -2163,7 +2163,7 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
     root: '/',
     debug: "env",
     default: {"avatar":"https://unpkg.com/volantis-static@0.0.1660614606622/media/placeholder/avatar/round/3442075.svg","link":"https://unpkg.com/volantis-static@0.0.1660614606622/media/placeholder/link/8f277b4ee0ecd.svg","cover":"https://unpkg.com/volantis-static@0.0.1660614606622/media/placeholder/cover/76b86c0226ffd.svg","image":"https://unpkg.com/volantis-static@0.0.1660614606622/media/placeholder/image/2659360.svg"},
-    lastupdate: new Date(1789378348867),
+    lastupdate: new Date(1798189272434),
     cdn: {
       izitoast_css: 'https://cdn.bootcdn.net/ajax/libs/izitoast/1.4.0/css/iziToast.min.css',
       izitoast_js: 'https://cdn.bootcdn.net/ajax/libs/izitoast/1.4.0/js/iziToast.min.js',
@@ -2480,7 +2480,7 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
           
 <div id="l_main" class=''>
   <article itemscope itemtype="http://schema.org/Article" class="article post white-box reveal md shadow floatable blur article-type-post" id="post" itemscope itemprop="blogPost">
-  <link itemprop="mainEntityOfPage" href="https://www.cvhao.top/2026/02/10/camera-fov-working-distance/">
+  <link itemprop="mainEntityOfPage" href="https://conf-haolee.github.io/2026/02/10/camera-fov-working-distance/">
   <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
     <meta itemprop="name" content="cvhao's library">
   </span>
@@ -2718,62 +2718,62 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
 </ol>
 <hr>
 <h2 id="六、Python-快速计算小脚本（现场调机版）"><a href="#六、Python-快速计算小脚本（现场调机版）" class="headerlink" title="六、Python 快速计算小脚本（现场调机版）"></a>六、Python 快速计算小脚本（现场调机版）</h2><p>下面脚本直接输入：分辨率、像元尺寸、焦距、工作距离，就能输出 <strong>Sensor 尺寸、视野、单像素精度</strong>。</p>
-<pre class="line-numbers language-python" data-language="python"><code class="language-python">from dataclasses import dataclass
+<pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">from</span> dataclasses <span class="token keyword">import</span> dataclass
 
 
-@dataclass
-class Camera:
-    res_h: int          # 水平分辨率 (px)
-    res_v: int          # 垂直分辨率 (px)
-    pixel_um: float     # 像元尺寸 (μm)
+<span class="token decorator annotation punctuation">@dataclass</span>
+<span class="token keyword">class</span> <span class="token class-name">Camera</span><span class="token punctuation">:</span>
+    res_h<span class="token punctuation">:</span> <span class="token builtin">int</span>          <span class="token comment"># 水平分辨率 (px)</span>
+    res_v<span class="token punctuation">:</span> <span class="token builtin">int</span>          <span class="token comment"># 垂直分辨率 (px)</span>
+    pixel_um<span class="token punctuation">:</span> <span class="token builtin">float</span>     <span class="token comment"># 像元尺寸 (μm)</span>
 
 
-def calc_sensor_mm(cam: Camera) -&gt; tuple[float, float]:
-    &quot;&quot;&quot;返回传感器宽高 (mm)&quot;&quot;&quot;
-    sensor_w &#x3D; cam.res_h * cam.pixel_um &#x2F; 1000.0
-    sensor_h &#x3D; cam.res_v * cam.pixel_um &#x2F; 1000.0
-    return sensor_w, sensor_h
+<span class="token keyword">def</span> <span class="token function">calc_sensor_mm</span><span class="token punctuation">(</span>cam<span class="token punctuation">:</span> Camera<span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">></span> <span class="token builtin">tuple</span><span class="token punctuation">[</span><span class="token builtin">float</span><span class="token punctuation">,</span> <span class="token builtin">float</span><span class="token punctuation">]</span><span class="token punctuation">:</span>
+    <span class="token triple-quoted-string string">"""返回传感器宽高 (mm)"""</span>
+    sensor_w <span class="token operator">=</span> cam<span class="token punctuation">.</span>res_h <span class="token operator">*</span> cam<span class="token punctuation">.</span>pixel_um <span class="token operator">/</span> <span class="token number">1000.0</span>
+    sensor_h <span class="token operator">=</span> cam<span class="token punctuation">.</span>res_v <span class="token operator">*</span> cam<span class="token punctuation">.</span>pixel_um <span class="token operator">/</span> <span class="token number">1000.0</span>
+    <span class="token keyword">return</span> sensor_w<span class="token punctuation">,</span> sensor_h
 
 
-def calc_fov_mm(cam: Camera, f_mm: float, wd_mm: float) -&gt; dict:
-    &quot;&quot;&quot;已知焦距 f(mm) 与工作距离 WD(mm)，计算 FOV 与单像素精度&quot;&quot;&quot;
-    if f_mm &lt;&#x3D; 0:
-        raise ValueError(&quot;f_mm must be &gt; 0&quot;)
-    if wd_mm &lt;&#x3D; f_mm:
-        raise ValueError(&quot;wd_mm must be greater than f_mm (otherwise k becomes &lt;&#x3D; 0)&quot;)
+<span class="token keyword">def</span> <span class="token function">calc_fov_mm</span><span class="token punctuation">(</span>cam<span class="token punctuation">:</span> Camera<span class="token punctuation">,</span> f_mm<span class="token punctuation">:</span> <span class="token builtin">float</span><span class="token punctuation">,</span> wd_mm<span class="token punctuation">:</span> <span class="token builtin">float</span><span class="token punctuation">)</span> <span class="token operator">-</span><span class="token operator">></span> <span class="token builtin">dict</span><span class="token punctuation">:</span>
+    <span class="token triple-quoted-string string">"""已知焦距 f(mm) 与工作距离 WD(mm)，计算 FOV 与单像素精度"""</span>
+    <span class="token keyword">if</span> f_mm <span class="token operator">&lt;=</span> <span class="token number">0</span><span class="token punctuation">:</span>
+        <span class="token keyword">raise</span> ValueError<span class="token punctuation">(</span><span class="token string">"f_mm must be > 0"</span><span class="token punctuation">)</span>
+    <span class="token keyword">if</span> wd_mm <span class="token operator">&lt;=</span> f_mm<span class="token punctuation">:</span>
+        <span class="token keyword">raise</span> ValueError<span class="token punctuation">(</span><span class="token string">"wd_mm must be greater than f_mm (otherwise k becomes &lt;= 0)"</span><span class="token punctuation">)</span>
 
-    sensor_w, sensor_h &#x3D; calc_sensor_mm(cam)
+    sensor_w<span class="token punctuation">,</span> sensor_h <span class="token operator">=</span> calc_sensor_mm<span class="token punctuation">(</span>cam<span class="token punctuation">)</span>
 
-    k &#x3D; (wd_mm - f_mm) &#x2F; f_mm
-    fov_w &#x3D; sensor_w * k
-    fov_h &#x3D; sensor_h * k
+    k <span class="token operator">=</span> <span class="token punctuation">(</span>wd_mm <span class="token operator">-</span> f_mm<span class="token punctuation">)</span> <span class="token operator">/</span> f_mm
+    fov_w <span class="token operator">=</span> sensor_w <span class="token operator">*</span> k
+    fov_h <span class="token operator">=</span> sensor_h <span class="token operator">*</span> k
 
-    mm_per_px_h &#x3D; fov_w &#x2F; cam.res_h
-    mm_per_px_v &#x3D; fov_h &#x2F; cam.res_v
+    mm_per_px_h <span class="token operator">=</span> fov_w <span class="token operator">/</span> cam<span class="token punctuation">.</span>res_h
+    mm_per_px_v <span class="token operator">=</span> fov_h <span class="token operator">/</span> cam<span class="token punctuation">.</span>res_v
 
-    return &#123;
-        &quot;sensor_w_mm&quot;: sensor_w,
-        &quot;sensor_h_mm&quot;: sensor_h,
-        &quot;k&quot;: k,
-        &quot;fov_w_mm&quot;: fov_w,
-        &quot;fov_h_mm&quot;: fov_h,
-        &quot;mm_per_px_h&quot;: mm_per_px_h,
-        &quot;mm_per_px_v&quot;: mm_per_px_v,
-    &#125;
+    <span class="token keyword">return</span> <span class="token punctuation">&#123;</span>
+        <span class="token string">"sensor_w_mm"</span><span class="token punctuation">:</span> sensor_w<span class="token punctuation">,</span>
+        <span class="token string">"sensor_h_mm"</span><span class="token punctuation">:</span> sensor_h<span class="token punctuation">,</span>
+        <span class="token string">"k"</span><span class="token punctuation">:</span> k<span class="token punctuation">,</span>
+        <span class="token string">"fov_w_mm"</span><span class="token punctuation">:</span> fov_w<span class="token punctuation">,</span>
+        <span class="token string">"fov_h_mm"</span><span class="token punctuation">:</span> fov_h<span class="token punctuation">,</span>
+        <span class="token string">"mm_per_px_h"</span><span class="token punctuation">:</span> mm_per_px_h<span class="token punctuation">,</span>
+        <span class="token string">"mm_per_px_v"</span><span class="token punctuation">:</span> mm_per_px_v<span class="token punctuation">,</span>
+    <span class="token punctuation">&#125;</span>
 
 
-if __name__ &#x3D;&#x3D; &quot;__main__&quot;:
-    # 你的相机：ME2C-2001-6GM &#x2F; IMX183
-    cam &#x3D; Camera(res_h&#x3D;5496, res_v&#x3D;3672, pixel_um&#x3D;2.4)
+<span class="token keyword">if</span> __name__ <span class="token operator">==</span> <span class="token string">"__main__"</span><span class="token punctuation">:</span>
+    <span class="token comment"># 你的相机：ME2C-2001-6GM / IMX183</span>
+    cam <span class="token operator">=</span> Camera<span class="token punctuation">(</span>res_h<span class="token operator">=</span><span class="token number">5496</span><span class="token punctuation">,</span> res_v<span class="token operator">=</span><span class="token number">3672</span><span class="token punctuation">,</span> pixel_um<span class="token operator">=</span><span class="token number">2.4</span><span class="token punctuation">)</span>
 
-    wd &#x3D; 230.0
-    for f in (12.0, 16.0, 25.0):
-        r &#x3D; calc_fov_mm(cam, f_mm&#x3D;f, wd_mm&#x3D;wd)
-        print(f&quot;
-&#x3D;&#x3D;&#x3D; f&#x3D;&#123;f:.1f&#125;mm, WD&#x3D;&#123;wd:.1f&#125;mm &#x3D;&#x3D;&#x3D;&quot;)
-        print(f&quot;Sensor: &#123;r[&#39;sensor_w_mm&#39;]:.3f&#125; x &#123;r[&#39;sensor_h_mm&#39;]:.3f&#125; mm&quot;)
-        print(f&quot;FOV:    &#123;r[&#39;fov_w_mm&#39;]:.2f&#125; x &#123;r[&#39;fov_h_mm&#39;]:.2f&#125; mm&quot;)
-        print(f&quot;Res:    &#123;r[&#39;mm_per_px_h&#39;] * 1000:.1f&#125; um&#x2F;px (H)&quot;)<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+    wd <span class="token operator">=</span> <span class="token number">230.0</span>
+    <span class="token keyword">for</span> f <span class="token keyword">in</span> <span class="token punctuation">(</span><span class="token number">12.0</span><span class="token punctuation">,</span> <span class="token number">16.0</span><span class="token punctuation">,</span> <span class="token number">25.0</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+        r <span class="token operator">=</span> calc_fov_mm<span class="token punctuation">(</span>cam<span class="token punctuation">,</span> f_mm<span class="token operator">=</span>f<span class="token punctuation">,</span> wd_mm<span class="token operator">=</span>wd<span class="token punctuation">)</span>
+        <span class="token keyword">print</span><span class="token punctuation">(</span>f"
+<span class="token operator">==</span><span class="token operator">=</span> f<span class="token operator">=</span><span class="token punctuation">&#123;</span>f<span class="token punctuation">:</span><span class="token punctuation">.</span>1f<span class="token punctuation">&#125;</span>mm<span class="token punctuation">,</span> WD<span class="token operator">=</span><span class="token punctuation">&#123;</span>wd<span class="token punctuation">:</span><span class="token punctuation">.</span>1f<span class="token punctuation">&#125;</span>mm <span class="token operator">==</span><span class="token operator">=</span>"<span class="token punctuation">)</span>
+        <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"Sensor: </span><span class="token interpolation"><span class="token punctuation">&#123;</span>r<span class="token punctuation">[</span><span class="token string">'sensor_w_mm'</span><span class="token punctuation">]</span><span class="token punctuation">:</span><span class="token format-spec">.3f</span><span class="token punctuation">&#125;</span></span><span class="token string"> x </span><span class="token interpolation"><span class="token punctuation">&#123;</span>r<span class="token punctuation">[</span><span class="token string">'sensor_h_mm'</span><span class="token punctuation">]</span><span class="token punctuation">:</span><span class="token format-spec">.3f</span><span class="token punctuation">&#125;</span></span><span class="token string"> mm"</span></span><span class="token punctuation">)</span>
+        <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"FOV:    </span><span class="token interpolation"><span class="token punctuation">&#123;</span>r<span class="token punctuation">[</span><span class="token string">'fov_w_mm'</span><span class="token punctuation">]</span><span class="token punctuation">:</span><span class="token format-spec">.2f</span><span class="token punctuation">&#125;</span></span><span class="token string"> x </span><span class="token interpolation"><span class="token punctuation">&#123;</span>r<span class="token punctuation">[</span><span class="token string">'fov_h_mm'</span><span class="token punctuation">]</span><span class="token punctuation">:</span><span class="token format-spec">.2f</span><span class="token punctuation">&#125;</span></span><span class="token string"> mm"</span></span><span class="token punctuation">)</span>
+        <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"Res:    </span><span class="token interpolation"><span class="token punctuation">&#123;</span>r<span class="token punctuation">[</span><span class="token string">'mm_per_px_h'</span><span class="token punctuation">]</span> <span class="token operator">*</span> <span class="token number">1000</span><span class="token punctuation">:</span><span class="token format-spec">.1f</span><span class="token punctuation">&#125;</span></span><span class="token string"> um/px (H)"</span></span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 
 <p>你在现场只要改这几项就行：</p>
 <ul>
@@ -2828,8 +2828,8 @@ if __name__ &#x3D;&#x3D; &quot;__main__&quot;:
       <i class="fa-solid fa-bookmark fa-fw" aria-hidden="true"></i><span>相关文章</span>
     </section>
     <section class='body'>
-      <div class="vlts-rps"><a class="item" href="\2025\07\22\vision-project-debugging\" title="机器视觉之【视觉项目调试】" rel="bookmark "><img src="https://gcore.jsdelivr.net/gh/MHG-LAB/cron@gh-pages/bing/bing.jpg" class="lazyload" data-srcset="https://gcore.jsdelivr.net/gh/MHG-LAB/cron@gh-pages/bing/bing.jpg" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" /><span class="title">机器视觉之【视觉项目调试】</span></a><a class="item" href="\2024\04\07\china-machine-vision-engineer-outlook\" title="中国大陆机器视觉工程师岗位未来三年前景分析报告 (2025-2028)" rel="bookmark "><img src="https://raw.githubusercontent.com/conf-haolee/Images/master/uPic/image-20250407220734842.png" class="lazyload" data-srcset="https://raw.githubusercontent.com/conf-haolee/Images/master/uPic/image-20250407220734842.png" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" /><span class="title">中国大陆机器视觉工程师岗位未来三年前景分析报告 (2025-2028)</span><span class="excerpt"></span></a><a class="item" href="\2024\09\10\seal-ring-vision-counting\" title="404组会-密封圈视觉计数研究方向的思考" rel="bookmark "><img src="https://gcore.jsdelivr.net/gh/MHG-LAB/cron@gh-pages/bing/bing.jpg" class="lazyload" data-srcset="https://gcore.jsdelivr.net/gh/MHG-LAB/cron@gh-pages/bing/bing.jpg" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" /><span class="title">404组会-密封圈视觉计数研究方向的思考</span></a><a class="item" href="\2026\01\14\tydh-light-demo\" title="TYDH_LightDemo 光源控制器 Demo：实现方式说明" rel="bookmark "><img src="https://gcore.jsdelivr.net/gh/MHG-LAB/cron@gh-pages/bing/bing.jpg" class="lazyload" data-srcset="https://gcore.jsdelivr.net/gh/MHG-LAB/cron@gh-pages/bing/bing.jpg" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" /><span class="title">TYDH_LightDemo 光源控制器 Demo：实现方式说明</span><span class="excerpt">
-适用范围：本工程为 WPF（.NET Framework 4.8）简易 Demo，用于通过串口控制 TYDH 系列光源控...</span></a><a class="item" href="\2026\08\31\halcon-2d-aoi\" title="HALCON 入门培训：从基础图像处理到 2D 定位与 AOI 全流程实战" rel="bookmark "><img src="https://raw.githubusercontent.com/conf-haolee/Images/master/PicGoImg20260901093409966.png" class="lazyload" data-srcset="https://raw.githubusercontent.com/conf-haolee/Images/master/PicGoImg20260901093409966.png" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" /><span class="title">HALCON 入门培训：从基础图像处理到 2D 定位与 AOI 全流程实战</span><span class="excerpt">
+      <div class="vlts-rps"><a class="item" href="/2025/07/22/vision-project-debugging/" title="机器视觉之【视觉项目调试】" rel="bookmark "><img src="https://gcore.jsdelivr.net/gh/MHG-LAB/cron@gh-pages/bing/bing.jpg" class="lazyload" data-srcset="https://gcore.jsdelivr.net/gh/MHG-LAB/cron@gh-pages/bing/bing.jpg" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" /><span class="title">机器视觉之【视觉项目调试】</span></a><a class="item" href="/2024/04/07/china-machine-vision-engineer-outlook/" title="中国大陆机器视觉工程师岗位未来三年前景分析报告 (2025-2028)" rel="bookmark "><img src="https://raw.githubusercontent.com/conf-haolee/Images/master/uPic/image-20250407220734842.png" class="lazyload" data-srcset="https://raw.githubusercontent.com/conf-haolee/Images/master/uPic/image-20250407220734842.png" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" /><span class="title">中国大陆机器视觉工程师岗位未来三年前景分析报告 (2025-2028)</span><span class="excerpt"></span></a><a class="item" href="/2024/09/10/seal-ring-vision-counting/" title="404组会-密封圈视觉计数研究方向的思考" rel="bookmark "><img src="https://gcore.jsdelivr.net/gh/MHG-LAB/cron@gh-pages/bing/bing.jpg" class="lazyload" data-srcset="https://gcore.jsdelivr.net/gh/MHG-LAB/cron@gh-pages/bing/bing.jpg" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" /><span class="title">404组会-密封圈视觉计数研究方向的思考</span></a><a class="item" href="/2026/01/14/tydh-light-demo/" title="TYDH_LightDemo 光源控制器 Demo：实现方式说明" rel="bookmark "><img src="https://gcore.jsdelivr.net/gh/MHG-LAB/cron@gh-pages/bing/bing.jpg" class="lazyload" data-srcset="https://gcore.jsdelivr.net/gh/MHG-LAB/cron@gh-pages/bing/bing.jpg" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" /><span class="title">TYDH_LightDemo 光源控制器 Demo：实现方式说明</span><span class="excerpt">
+适用范围：本工程为 WPF（.NET Framework 4.8）简易 Demo，用于通过串口控制 TYDH 系列光源控...</span></a><a class="item" href="/2026/08/31/halcon-2d-aoi/" title="HALCON 入门培训：从基础图像处理到 2D 定位与 AOI 全流程实战" rel="bookmark "><img src="https://raw.githubusercontent.com/conf-haolee/Images/master/PicGoImg20260901093409966.png" class="lazyload" data-srcset="https://raw.githubusercontent.com/conf-haolee/Images/master/PicGoImg20260901093409966.png" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" /><span class="title">HALCON 入门培训：从基础图像处理到 2D 定位与 AOI 全流程实战</span><span class="excerpt">
 
 
 
@@ -2848,7 +2848,7 @@ if __name__ &#x3D;&#x3D; &quot;__main__&quot;:
                 
               
                 
-                  <p>本文永久链接是：<a href="https://www.cvhao.top/2026/02/10/camera-fov-working-distance/">https://www.cvhao.top/2026/02/10/camera-fov-working-distance/</a></p>
+                  <p>本文永久链接是：<a href="https://conf-haolee.github.io/2026/02/10/camera-fov-working-distance/">https://conf-haolee.github.io/2026/02/10/camera-fov-working-distance/</a></p>
                 
               
             </blockquote>
@@ -2867,10 +2867,10 @@ if __name__ &#x3D;&#x3D; &quot;__main__&quot;:
     <div class='new-meta-box'>
       
         
-          <div class="new-meta-item date" itemprop="dateModified" datetime="2026-09-08T15:10:31+08:00">
+          <div class="new-meta-item date" itemprop="dateModified" datetime="2026-12-25T09:01:03+00:00">
   <a class='notlink'>
     <i class="fa-solid fa-edit fa-fw" aria-hidden="true"></i>
-    <p>更新于：2026年9月8日</p>
+    <p>更新于：2026年12月25日</p>
   </a>
 </div>
 
@@ -2896,7 +2896,7 @@ if __name__ &#x3D;&#x3D; &quot;__main__&quot;:
       
         <a class="-mob-share-qq" title="" rel="external nofollow noopener noreferrer noopener"
           
-          target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=https://www.cvhao.top/2026/02/10/camera-fov-working-distance/&title=机器视觉：相机视野（FOV）与工作距离（WD）计算指南 - cvhao's library&summary=
+          target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=https://conf-haolee.github.io/2026/02/10/camera-fov-working-distance/&title=机器视觉：相机视野（FOV）与工作距离（WD）计算指南 - cvhao's library&summary=
 面向视觉工程师的实用笔记：从光学原理 → 工程公式 → 实际项目计算
 "
           
@@ -2910,7 +2910,7 @@ if __name__ &#x3D;&#x3D; &quot;__main__&quot;:
       
         <a class="-mob-share-qzone" title="" rel="external nofollow noopener noreferrer noopener"
           
-          target="_blank" href="https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=https://www.cvhao.top/2026/02/10/camera-fov-working-distance/&title=机器视觉：相机视野（FOV）与工作距离（WD）计算指南 - cvhao's library&summary=
+          target="_blank" href="https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=https://conf-haolee.github.io/2026/02/10/camera-fov-working-distance/&title=机器视觉：相机视野（FOV）与工作距离（WD）计算指南 - cvhao's library&summary=
 面向视觉工程师的实用笔记：从光学原理 → 工程公式 → 实际项目计算
 "
           
@@ -2924,7 +2924,7 @@ if __name__ &#x3D;&#x3D; &quot;__main__&quot;:
       
         <a class="-mob-share-weibo" title="" rel="external nofollow noopener noreferrer noopener"
           
-          target="_blank" href="http://service.weibo.com/share/share.php?url=https://www.cvhao.top/2026/02/10/camera-fov-working-distance/&title=机器视觉：相机视野（FOV）与工作距离（WD）计算指南 - cvhao's library&summary=
+          target="_blank" href="http://service.weibo.com/share/share.php?url=https://conf-haolee.github.io/2026/02/10/camera-fov-working-distance/&title=机器视觉：相机视野（FOV）与工作距离（WD）计算指南 - cvhao's library&summary=
 面向视觉工程师的实用笔记：从光学原理 → 工程公式 → 实际项目计算
 "
           
@@ -2967,7 +2967,7 @@ ECC200二维码的等级评估并不直接判断“外观是否漂亮”，而�
       
       
         <a class='next' href='/2026/01/14/ai-reading-classics/'>
-          <p class='title'>AI带你读名著<i class="fa-solid fa-chevron-right" aria-hidden="true"></i></p>
+          <p class='title'>私有文章<i class="fa-solid fa-chevron-right" aria-hidden="true"></i></p>
           <p class='content'>
   7dd0d79e949636a8d4da2f399a01bfc510d0b08550b975f9d7735eaa47d94f81aee9878d46ce18ee776df22e7d69da...</p>
         </a>
@@ -3720,7 +3720,7 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 </script>
 
 
-  <script type="application/ld+json">[{"@context":"http://schema.org","@type":"Organization","name":"cvhao's library","url":"https://www.cvhao.top/","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},{"@context":"http://schema.org","@type":"Person","name":"haolee","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://www.cvhao.top/","sameAs":["https://github.com/volantis-x"],"description":"haolees blogs"},{"@context":"http://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https://www.cvhao.top/","name":"cvhao's library"}},{"@type":"ListItem","position":2,"item":{"@id":"https://www.cvhao.top/categories/工作/","name":"工作"}},{"@type":"ListItem","position":2,"item":{"@id":"https://www.cvhao.top/categories/工作/机器视觉/","name":"机器视觉"}},{"@type":"ListItem","position":3,"item":{"@id":"https://www.cvhao.top//2026/02/10/camera-fov-working-distance/","name":"机器视觉：相机视野（FOV）与工作距离（WD）计算指南"}}]},{"@context":"http://schema.org","@type":"WebSite","name":"cvhao's library","url":"https://www.cvhao.top/","keywords":null,"description":"haolees blogs","author":{"@type":"Person","name":"haolee","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://www.cvhao.top/","description":"haolees blogs"},"publisher":{"@type":"Organization","name":"cvhao's library","url":"https://www.cvhao.top/","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},"potentialAction":{"@type":"SearchAction","name":"Site Search","target":{"@type":"EntryPoint","urlTemplate":"https://www.cvhao.top?s={search_term_string}"},"query-input":"required name=search_term_string"}},{"@context":"http://schema.org","@type":"BlogPosting","headline":"机器视觉：相机视野（FOV）与工作距离（WD）计算指南","description":"\n面向视觉工程师的实用笔记：从光学原理 → 工程公式 → 实际项目计算\n","inLanguage":"zh-CN","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.cvhao.top/2026/02/10/camera-fov-working-distance/"},"author":{"@type":"Person","name":"haolee","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://www.cvhao.top/"},"publisher":{"@type":"Organization","name":"cvhao's library","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},"url":"https://www.cvhao.top/2026/02/10/camera-fov-working-distance/","wordCount":36,"datePublished":"2026-02-09T16:00:00.000Z","dateModified":"2026-09-08T07:10:31.659Z","articleSection":"工作","keywords":"机器视觉,调试","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}}]</script>
+  <script type="application/ld+json">[{"@context":"http://schema.org","@type":"Organization","name":"cvhao's library","url":"https://conf-haolee.github.io/","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},{"@context":"http://schema.org","@type":"Person","name":"haolee","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://conf-haolee.github.io/","sameAs":["https://github.com/volantis-x"],"description":"haolees blogs"},{"@context":"http://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https://conf-haolee.github.io/","name":"cvhao's library"}},{"@type":"ListItem","position":2,"item":{"@id":"https://conf-haolee.github.io/categories/工作/","name":"工作"}},{"@type":"ListItem","position":2,"item":{"@id":"https://conf-haolee.github.io/categories/工作/机器视觉/","name":"机器视觉"}},{"@type":"ListItem","position":3,"item":{"@id":"https://conf-haolee.github.io//2026/02/10/camera-fov-working-distance/","name":"机器视觉：相机视野（FOV）与工作距离（WD）计算指南"}}]},{"@context":"http://schema.org","@type":"WebSite","name":"cvhao's library","url":"https://conf-haolee.github.io/","keywords":null,"description":"haolees blogs","author":{"@type":"Person","name":"haolee","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://conf-haolee.github.io/","description":"haolees blogs"},"publisher":{"@type":"Organization","name":"cvhao's library","url":"https://conf-haolee.github.io/","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},"potentialAction":{"@type":"SearchAction","name":"Site Search","target":{"@type":"EntryPoint","urlTemplate":"https://conf-haolee.github.io?s={search_term_string}"},"query-input":"required name=search_term_string"}},{"@context":"http://schema.org","@type":"BlogPosting","headline":"机器视觉：相机视野（FOV）与工作距离（WD）计算指南","description":"\n面向视觉工程师的实用笔记：从光学原理 → 工程公式 → 实际项目计算\n","inLanguage":"zh-CN","mainEntityOfPage":{"@type":"WebPage","@id":"https://conf-haolee.github.io/2026/02/10/camera-fov-working-distance/"},"author":{"@type":"Person","name":"haolee","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://conf-haolee.github.io/"},"publisher":{"@type":"Organization","name":"cvhao's library","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},"url":"https://conf-haolee.github.io/2026/02/10/camera-fov-working-distance/","wordCount":36,"datePublished":"2026-02-09T16:00:00.000Z","dateModified":"2026-12-25T09:01:03.174Z","articleSection":"工作","keywords":"机器视觉,调试","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}}]</script>
 
 
 
@@ -3728,35 +3728,7 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
     <!-- import body_end begin-->
     <!-- import body_end end-->
     <!-- Custom Files bodyEnd begin-->
-    <link rel="stylesheet" href="/css/style.css?v=codeblocks-20260903-fix2">
-<button class="cvh-export-pdf" type="button" aria-label="Export current article as PDF">Export PDF</button>
-<script>
-  (function () {
-    var post = document.querySelector('#post.article');
-    var button = document.querySelector('.cvh-export-pdf');
-    if (!post || !button) {
-      if (button) button.remove();
-      return;
-    }
-
-    if (!post.querySelector('.cvh-print-source')) {
-      var source = document.createElement('div');
-      source.className = 'cvh-print-source';
-      source.innerHTML = '<div>Author: cvhao</div><div>source: www.cvhao.top</div>';
-      post.appendChild(source);
-    }
-
-    button.addEventListener('click', function () {
-      document.documentElement.classList.add('cvh-printing');
-      window.print();
-    });
-
-    window.addEventListener('afterprint', function () {
-      document.documentElement.classList.remove('cvh-printing');
-    });
-  })();
-</script>
-
+    
     <!-- Custom Files bodyEnd end-->
   </body>
 </html>

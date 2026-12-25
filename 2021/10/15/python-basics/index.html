@@ -6,7 +6,7 @@
   <meta charset="utf-8">
   <!-- SEO相关 -->
   
-  <link rel="canonical" href="https://www.cvhao.top/2021/10/15/python-basics/"/>
+  <link rel="canonical" href="https://conf-haolee.github.io/2021/10/15/python-basics/"/>
   <!-- 渲染优化 -->
     <meta http-equiv='x-dns-prefetch-control' content='on' />
       <link rel='dns-prefetch' href='https://unpkg.com'>
@@ -30,7 +30,7 @@
     <link rel="shortcut icon" type='image/x-icon' href="https://raw.githubusercontent.com/conf-haolee/Images/master/PicGoImg/202407301054671.ico">
   <link rel="preload" href="/css/style.css" as="style">
   <link rel="preload" href="https://unpkg.com/volantis-static@0.0.1660614606622/media/fonts/VarelaRound/VarelaRound-Regular.ttf" as="font" type="font/ttf" crossorigin="anonymous">
-<link rel="preload" href="font/Microsoft YaHei.ttf" as="font" type="font/ttf" crossorigin="anonymous">
+<link rel="preload" href="https://unpkg.com/volantis-static@0.0.1660614606622/media/fonts/UbuntuMono/UbuntuMono-Regular.ttf" as="font" type="font/ttf" crossorigin="anonymous">
 
   <!-- feed -->
   <!-- 页面元数据 -->
@@ -40,13 +40,13 @@
   
 <meta property="og:type" content="article">
 <meta property="og:title" content="python 语言基础">
-<meta property="og:url" content="https://www.cvhao.top/2021/10/15/python-basics/index.html">
+<meta property="og:url" content="https://conf-haolee.github.io/2021/10/15/python-basics/index.html">
 <meta property="og:site_name" content="cvhao&#39;s library">
 <meta property="og:description" content="Python 是一门优雅而健壮的编程语言，它继承了传统编译语言的强大性和通用性，同时也借鉴了脚本语言和解释语言的易用性。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png">
 <meta property="article:published_time" content="2021-10-14T16:00:00.000Z">
-<meta property="article:modified_time" content="2026-09-08T07:10:31.615Z">
+<meta property="article:modified_time" content="2026-12-25T09:01:03.172Z">
 <meta property="article:author" content="haolee">
 <meta property="article:tag" content="python">
 <meta property="article:tag" content="json">
@@ -132,7 +132,7 @@ body {
   background-color: var(--color-site-body);
   text-rendering: optimizelegibility;
   -webkit-tap-highlight-color: rgba(0,0,0,0);
-  line-height: 1.5;
+  line-height: 1.6;
   -webkit-text-size-adjust: 100%;
   -ms-text-size-adjust: 100%;
 }
@@ -871,8 +871,8 @@ button {
   }
 }
 @font-face {
-  font-family: 'Microsoft YaHei';
-  src: url("font/Microsoft YaHei.ttf");
+  font-family: 'UbuntuMono';
+  src: url("https://unpkg.com/volantis-static@0.0.1660614606622/media/fonts/UbuntuMono/UbuntuMono-Regular.ttf");
   font-weight: 'normal';
   font-style: 'normal';
   font-display: swap;
@@ -2161,7 +2161,7 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
     root: '/',
     debug: "env",
     default: {"avatar":"https://unpkg.com/volantis-static@0.0.1660614606622/media/placeholder/avatar/round/3442075.svg","link":"https://unpkg.com/volantis-static@0.0.1660614606622/media/placeholder/link/8f277b4ee0ecd.svg","cover":"https://unpkg.com/volantis-static@0.0.1660614606622/media/placeholder/cover/76b86c0226ffd.svg","image":"https://unpkg.com/volantis-static@0.0.1660614606622/media/placeholder/image/2659360.svg"},
-    lastupdate: new Date(1789378348867),
+    lastupdate: new Date(1798189272434),
     cdn: {
       izitoast_css: 'https://cdn.bootcdn.net/ajax/libs/izitoast/1.4.0/css/iziToast.min.css',
       izitoast_js: 'https://cdn.bootcdn.net/ajax/libs/izitoast/1.4.0/js/iziToast.min.js',
@@ -2478,7 +2478,7 @@ if (/*@cc_on!@*/false || (!!window.MSInputMethodContext && !!document.documentMo
           
 <div id="l_main" class=''>
   <article itemscope itemtype="http://schema.org/Article" class="article post white-box reveal md shadow floatable blur article-type-post" id="post" itemscope itemprop="blogPost">
-  <link itemprop="mainEntityOfPage" href="https://www.cvhao.top/2021/10/15/python-basics/">
+  <link itemprop="mainEntityOfPage" href="https://conf-haolee.github.io/2021/10/15/python-basics/">
   <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
     <meta itemprop="name" content="cvhao's library">
   </span>
@@ -2681,16 +2681,16 @@ motorcycles[0] &#x3D; &#39;ducati&#39; <span aria-hidden="true" class="line-numb
 </ol>
 <p>经常需要检查超过两个的情形，为此可使用Python提供的if-elif-else结构。</p>
 <h2 id="06-用户输入与循环"><a href="#06-用户输入与循环" class="headerlink" title="06 用户输入与循环"></a>06 用户输入与循环</h2><p>使用函数input()时，Python将用户输入解读为字符串。请看下面让用户输入其年龄的解释器 会话：  &gt;&gt;&gt; </p>
-<pre class="line-numbers language-python" data-language="python"><code class="language-python">&gt;&gt;&gt; age &#x3D; input(&quot;How old are you? &quot;)  
-How old are you? 21 
-&gt;&gt;&gt; age  
-&#39;21&#39;  <span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
+<pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token operator">>></span><span class="token operator">></span> age <span class="token operator">=</span> <span class="token builtin">input</span><span class="token punctuation">(</span><span class="token string">"How old are you? "</span><span class="token punctuation">)</span>  
+How old are you? <span class="token number">21</span> 
+<span class="token operator">>></span><span class="token operator">></span> age  
+<span class="token string">'21'</span>  <span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
 
 <p>使用int()来获取数值输入 , <strong>int() 强制类型转换为整型</strong></p>
-<h2 id="07-函数"><a href="#07-函数" class="headerlink" title="07 函数"></a>07 函数</h2><pre class="line-numbers language-python" data-language="python"><code class="language-python">def greet_user(): 
-     &quot;&quot;&quot;显示简单的问候语&quot;&quot;&quot; 
-     print(&quot;Hello!&quot;) 
-greet_user() <span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
+<h2 id="07-函数"><a href="#07-函数" class="headerlink" title="07 函数"></a>07 函数</h2><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">def</span> <span class="token function">greet_user</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span> 
+     <span class="token triple-quoted-string string">"""显示简单的问候语"""</span> 
+     <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"Hello!"</span><span class="token punctuation">)</span> 
+greet_user<span class="token punctuation">(</span><span class="token punctuation">)</span> <span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
 
 <p>编写函数时，可给每个形参指定默认值。</p>
 <p>如果要描述的动物不是小狗，可使用类似于下面的函数调用：  </p>
@@ -2707,12 +2707,12 @@ describe_pet(pet_name&#x3D;&#39;harry&#39;, animal_type&#x3D;&#39;hamster&#39;) 
 <p>使用默认值时，在形参列表中必须先列出没有默认值的形参，再列出有默认值的实参。 这让Python依然能够正确地解读位置实参。 </p>
 </blockquote>
 <h4 id="将实参变成可选的"><a href="#将实参变成可选的" class="headerlink" title="将实参变成可选的"></a>将实参变成可选的</h4><p>有时候，需要让实参变成可选的，这样使用函数的人就只需在必要时才提供额外的信息。可使用默认值来让实参变成可选的。  例如，假设我们要扩展函数get_formatted_name()，使其还处理中间名。为此，可将其修改 成类似于下面这样：</p>
-<pre class="line-numbers language-python" data-language="python"><code class="language-python">def get_formatted_name(first_name, last_name, middle_name&#x3D;&#39;&#39;): 
-&quot;&quot;&quot;返回整洁的姓名&quot;&quot;&quot; 
-  if middle_name: 
-         full_name &#x3D; first_name + &#39; &#39; + middle_name + &#39; &#39; + last_name 
-  else: 
-    full_name &#x3D; first_name + &#39; &#39; + last_name<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">def</span> <span class="token function">get_formatted_name</span><span class="token punctuation">(</span>first_name<span class="token punctuation">,</span> last_name<span class="token punctuation">,</span> middle_name<span class="token operator">=</span><span class="token string">''</span><span class="token punctuation">)</span><span class="token punctuation">:</span> 
+<span class="token triple-quoted-string string">"""返回整洁的姓名"""</span> 
+  <span class="token keyword">if</span> middle_name<span class="token punctuation">:</span> 
+         full_name <span class="token operator">=</span> first_name <span class="token operator">+</span> <span class="token string">' '</span> <span class="token operator">+</span> middle_name <span class="token operator">+</span> <span class="token string">' '</span> <span class="token operator">+</span> last_name 
+  <span class="token keyword">else</span><span class="token punctuation">:</span> 
+    full_name <span class="token operator">=</span> first_name <span class="token operator">+</span> <span class="token string">' '</span> <span class="token operator">+</span> last_name<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 
 <p>Python将非空字符串解读为True.</p>
 <h4 id="函数返回值"><a href="#函数返回值" class="headerlink" title="函数返回值"></a>函数返回值</h4><p>函数可返回任何类型的值，包括列表和字典等较复杂的数据结构。</p>
@@ -2722,37 +2722,37 @@ describe_pet(pet_name&#x3D;&#39;harry&#39;, animal_type&#x3D;&#39;hamster&#39;) 
 <li>禁止函数修改列表</li>
 </ul>
 <p>有时候，可向函数传 递列表的副本而不是原件；这样函数所做的任何修改都只影响副本，而丝毫不影响原件。  要将列表的副本传递给函数，可以像下面这样做：  </p>
-<pre class="line-numbers language-python" data-language="python"><code class="language-python">function_name(list_name[:])  <span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<pre class="line-numbers language-python" data-language="python"><code class="language-python">function_name<span class="token punctuation">(</span>list_name<span class="token punctuation">[</span><span class="token punctuation">:</span><span class="token punctuation">]</span><span class="token punctuation">)</span>  <span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 
 <p>切片表示法[:]创建列表的副本。</p>
 <p>虽然向函数传递列表的副本可保留原始列表的内容，但除非有充分的理由需要传递副本，否 则还是应该将原始列表传递给函数，因为让函数使用现成列表可避免花时间和内存创建副本，从 而提高效率，在处理大型列表时尤其如此。 </p>
 <h4 id="传递任意数量的实参"><a href="#传递任意数量的实参" class="headerlink" title="传递任意数量的实参"></a>传递任意数量的实参</h4><p>有时候，你预先不知道函数需要接受多少个实参，好在Python允许函数从调用语句中收集任 意数量的实参。  例如，来看一个制作比萨的函数，它需要接受很多配料，但你无法预先确定顾客要多少种配 料。下面的函数只有一个形参*<strong>toppings</strong>，但不管调用语句提供了多少实参，这个形参都将它们 统统收入囊中： </p>
-<pre class="line-numbers language-python" data-language="python"><code class="language-python">def make_pizza(*toppings): 
-  &quot;&quot;&quot;打印顾客点的所有配料&quot;&quot;&quot; 
-  print(toppings) 
-make_pizza(&#39;pepperoni&#39;) 
-make_pizza(&#39;mushrooms&#39;, &#39;green peppers&#39;, &#39;extra cheese&#39;)<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">def</span> <span class="token function">make_pizza</span><span class="token punctuation">(</span><span class="token operator">*</span>toppings<span class="token punctuation">)</span><span class="token punctuation">:</span> 
+  <span class="token triple-quoted-string string">"""打印顾客点的所有配料"""</span> 
+  <span class="token keyword">print</span><span class="token punctuation">(</span>toppings<span class="token punctuation">)</span> 
+make_pizza<span class="token punctuation">(</span><span class="token string">'pepperoni'</span><span class="token punctuation">)</span> 
+make_pizza<span class="token punctuation">(</span><span class="token string">'mushrooms'</span><span class="token punctuation">,</span> <span class="token string">'green peppers'</span><span class="token punctuation">,</span> <span class="token string">'extra cheese'</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 
 <h4 id="结合使用位置实参和任意数量实参"><a href="#结合使用位置实参和任意数量实参" class="headerlink" title="结合使用位置实参和任意数量实参"></a>结合使用位置实参和任意数量实参</h4><p>如果要让函数接受不同类型的实参，必须在函数定义中将接纳任意数量实参的形参放在最 后。</p>
 <h4 id="使用任意数量的关键字实参"><a href="#使用任意数量的关键字实参" class="headerlink" title="使用任意数量的关键字实参"></a>使用任意数量的关键字实参</h4><p>有时候，需要接受任意数量的实参，但预先不知道传递给函数的会是什么样的信息。在这种 情况下，可将函数编写成能够接受任意数量的键—值对——调用语句提供了多少就接受多少。一 个这样的示例是创建用户简介：你知道你将收到有关用户的信息，但不确定会是什么样的信息。 在下面的示例中，函数build_profile()接受名和姓，同时还接受任意数量的关键字实参： </p>
-<pre class="line-numbers language-python" data-language="python"><code class="language-python">def build_profile(first, last, **user_info): 
-    &quot;&quot;&quot;创建一个字典，其中包含我们知道的有关用户的一切&quot;&quot;&quot; 
-    profile &#x3D; &#123;&#125; 
-  profile[&#39;first_name&#39;] &#x3D; first 
-    profile[&#39;last_name&#39;] &#x3D; last 
-    ....<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">def</span> <span class="token function">build_profile</span><span class="token punctuation">(</span>first<span class="token punctuation">,</span> last<span class="token punctuation">,</span> <span class="token operator">**</span>user_info<span class="token punctuation">)</span><span class="token punctuation">:</span> 
+    <span class="token triple-quoted-string string">"""创建一个字典，其中包含我们知道的有关用户的一切"""</span> 
+    profile <span class="token operator">=</span> <span class="token punctuation">&#123;</span><span class="token punctuation">&#125;</span> 
+  profile<span class="token punctuation">[</span><span class="token string">'first_name'</span><span class="token punctuation">]</span> <span class="token operator">=</span> first 
+    profile<span class="token punctuation">[</span><span class="token string">'last_name'</span><span class="token punctuation">]</span> <span class="token operator">=</span> last 
+    <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 
 <h4 id="将函数存储在模块中"><a href="#将函数存储在模块中" class="headerlink" title="将函数存储在模块中"></a>将函数存储在模块中</h4><p>import语句允许在当前运行的程序文件中使用模块中的代码。 </p>
-<h4 id="导入特定的函数"><a href="#导入特定的函数" class="headerlink" title="导入特定的函数"></a>导入特定的函数</h4><pre class="line-numbers language-python" data-language="python"><code class="language-python">from module_name import function_name<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<h4 id="导入特定的函数"><a href="#导入特定的函数" class="headerlink" title="导入特定的函数"></a>导入特定的函数</h4><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">from</span> module_name <span class="token keyword">import</span> function_name<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 
 <h4 id="使用as给函数指定别名"><a href="#使用as给函数指定别名" class="headerlink" title="使用as给函数指定别名"></a>使用as给函数指定别名</h4><h2 id="08-类"><a href="#08-类" class="headerlink" title="08 类"></a>08 类</h2><p><strong>面向对象编程</strong>是最有效的软件编写方法之一。</p>
 <p>使用类几乎可以模拟任何东西。下面来编写一个表示小狗的简单类Dog——它表示的不是特 定的小狗，而是任何小狗。</p>
 <p>根据约定，在Python中，<u>首字母大写</u>的名称指的是类。</p>
 <p>方法__init__()  类中的函数称为方法；你前面学到的有关函数的一切都适用于方法，就目前而言，唯一重要 的差别是调用方法的方式。</p>
 <p>在这个方法的名称中，开头和末尾各有两个下划线，这是一种约 定，旨在避免Python默认方法与普通方法发生名称冲突。</p>
-<h2 id="09-文件与异常"><a href="#09-文件与异常" class="headerlink" title="09 文件与异常"></a>09 文件与异常</h2><h3 id="9-1-读取文件"><a href="#9-1-读取文件" class="headerlink" title="9.1 读取文件"></a>9.1 读取文件</h3><pre class="line-numbers language-python" data-language="python"><code class="language-python">with open(&#39;pi_digits.txt&#39;) as file_object: 
-    contents &#x3D; file_object.read() 
-    print(contents) <span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+<h2 id="09-文件与异常"><a href="#09-文件与异常" class="headerlink" title="09 文件与异常"></a>09 文件与异常</h2><h3 id="9-1-读取文件"><a href="#9-1-读取文件" class="headerlink" title="9.1 读取文件"></a>9.1 读取文件</h3><pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">with</span> <span class="token builtin">open</span><span class="token punctuation">(</span><span class="token string">'pi_digits.txt'</span><span class="token punctuation">)</span> <span class="token keyword">as</span> file_object<span class="token punctuation">:</span> 
+    contents <span class="token operator">=</span> file_object<span class="token punctuation">.</span>read<span class="token punctuation">(</span><span class="token punctuation">)</span> 
+    <span class="token keyword">print</span><span class="token punctuation">(</span>contents<span class="token punctuation">)</span> <span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
 
 <p>相比于原始文件，该输出唯一不同的地方是末尾多了一个空行。为何会多出这个空行呢？因为read()到达文件末尾时返回一个空字符串，而将这个空字符串显示出来时就是一个空行。要删除多出来的空行，可在print语句中使用rstrip()：</p>
 <pre class="line-numbers language-none"><code class="language-none">with open(&#39;pi_digits.txt&#39;) as file_object: 
@@ -2761,54 +2761,54 @@ make_pizza(&#39;mushrooms&#39;, &#39;green peppers&#39;, &#39;extra cheese&#39;)
 
 <h3 id="9-2-文件路径"><a href="#9-2-文件路径" class="headerlink" title="9.2 文件路径"></a>9.2 文件路径</h3><p>绝对路径 or 相对路径</p>
 <p>Linux系统下路径</p>
-<pre class="line-numbers language-python" data-language="python"><code class="language-python">file_path &#x3D; &#39;&#x2F;home&#x2F;ehmatthes&#x2F;other_files&#x2F;text_files&#x2F;filename.txt&#39; 
-with open(file_path) as file_object: <span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<pre class="line-numbers language-python" data-language="python"><code class="language-python">file_path <span class="token operator">=</span> <span class="token string">'/home/ehmatthes/other_files/text_files/filename.txt'</span> 
+<span class="token keyword">with</span> <span class="token builtin">open</span><span class="token punctuation">(</span>file_path<span class="token punctuation">)</span> <span class="token keyword">as</span> file_object<span class="token punctuation">:</span> <span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
 
 <p>Window系统下路径</p>
-<pre class="line-numbers language-python" data-language="python"><code class="language-python">file_path &#x3D; &#39;C:\Users\ehmatthes\other_files\text_files\filename.txt&#39; 
-with open(file_path) as file_object: <span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<pre class="line-numbers language-python" data-language="python"><code class="language-python">file_path <span class="token operator">=</span> <span class="token string">'C:\Users\ehmatthes\other_files\text_files\filename.txt'</span> 
+<span class="token keyword">with</span> <span class="token builtin">open</span><span class="token punctuation">(</span>file_path<span class="token punctuation">)</span> <span class="token keyword">as</span> file_object<span class="token punctuation">:</span> <span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
 
 <p><strong>注意：</strong>Windows系统有时能够正确地解读文件路径中的斜杠。如果你使用的是Windows系统，且 结果不符合预期，请确保在文件路径中使用的是反斜杠。</p>
 <p><strong>注意：</strong>读取文本文件时，Python将其中的所有文本都解读为字符串。如果你读取的是数字，并 要将其作为数值使用，就必须使用函数int()将其转换为整数，或使用函数float()将其转 换为浮点数。</p>
 <p>圆周率值中包含你的生日吗？ 练习<a target="_blank" rel="noopener" href="https://blog.csdn.net/weixin_51149598/article/details/120632533">圆周率中包含你的生日吗_-CSDN博客</a></p>
-<h3 id="9-3-写入文件"><a href="#9-3-写入文件" class="headerlink" title="9.3 写入文件"></a>9.3 写入文件</h3><pre class="line-numbers language-python" data-language="python"><code class="language-python">filename &#x3D; &#39;programming.txt&#39; 
+<h3 id="9-3-写入文件"><a href="#9-3-写入文件" class="headerlink" title="9.3 写入文件"></a>9.3 写入文件</h3><pre class="line-numbers language-python" data-language="python"><code class="language-python">filename <span class="token operator">=</span> <span class="token string">'programming.txt'</span> 
  
-with open(filename, &#39;w&#39;) as file_object: 
-    file_object.write(&quot;I love programming.\n&quot;) 
-    file_object.write(&quot;I love creating new games.\n&quot;)<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<span class="token keyword">with</span> <span class="token builtin">open</span><span class="token punctuation">(</span>filename<span class="token punctuation">,</span> <span class="token string">'w'</span><span class="token punctuation">)</span> <span class="token keyword">as</span> file_object<span class="token punctuation">:</span> 
+    file_object<span class="token punctuation">.</span>write<span class="token punctuation">(</span><span class="token string">"I love programming.\n"</span><span class="token punctuation">)</span> 
+    file_object<span class="token punctuation">.</span>write<span class="token punctuation">(</span><span class="token string">"I love creating new games.\n"</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 
 <p>如果你要给文件添加内容，而不是覆盖原有的内容，可以附加模式打开文件。</p>
-<pre class="line-numbers language-python" data-language="python"><code class="language-python">filename &#x3D; &#39;programming.txt&#39; 
+<pre class="line-numbers language-python" data-language="python"><code class="language-python">filename <span class="token operator">=</span> <span class="token string">'programming.txt'</span> 
  
-with open(filename, &#39;a&#39;) as file_object: 
-    file_object.write(&quot;I also love finding meaning in large datasets.\n&quot;) 
-    file_object.write(&quot;I love creating apps that can run in a browser.\n&quot;)<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<span class="token keyword">with</span> <span class="token builtin">open</span><span class="token punctuation">(</span>filename<span class="token punctuation">,</span> <span class="token string">'a'</span><span class="token punctuation">)</span> <span class="token keyword">as</span> file_object<span class="token punctuation">:</span> 
+    file_object<span class="token punctuation">.</span>write<span class="token punctuation">(</span><span class="token string">"I also love finding meaning in large datasets.\n"</span><span class="token punctuation">)</span> 
+    file_object<span class="token punctuation">.</span>write<span class="token punctuation">(</span><span class="token string">"I love creating apps that can run in a browser.\n"</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 
 <p>最终的结果是，文件原来的内容还在，它们后面是我们刚添加的内容。</p>
 <h3 id="9-4-异常"><a href="#9-4-异常" class="headerlink" title="9.4 异常"></a>9.4 异常</h3><p>Python使用被称为异常的特殊对象来管理程序执行期间发生的错误。</p>
 <p>异常是使用try-except代码块处理的。try-except代码块让Python执行指定的操作，同时告 诉Python发生异常时怎么办。</p>
 <p>处理ZeroDivisionError异常：</p>
-<pre class="line-numbers language-python" data-language="python"><code class="language-python">try: 
-    print(5&#x2F;0) 
-except ZeroDivisionError: 
-    print(&quot;You can&#39;t divide by zero!&quot;)<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
+<pre class="line-numbers language-python" data-language="python"><code class="language-python"><span class="token keyword">try</span><span class="token punctuation">:</span> 
+    <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token number">5</span><span class="token operator">/</span><span class="token number">0</span><span class="token punctuation">)</span> 
+<span class="token keyword">except</span> ZeroDivisionError<span class="token punctuation">:</span> 
+    <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"You can't divide by zero!"</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
 
 <h3 id="9-5-存储数据"><a href="#9-5-存储数据" class="headerlink" title="9.5 存储数据"></a>9.5 存储数据</h3><p>用户关闭程序时，你几乎总是要保存他们提供的信息；一种简单的方式是使用模块json来存储数据。 </p>
 <blockquote>
 <p>JSON（JavaScript Object Notation）格式最初是为JavaScript开发的，但随后成了一种常见 格式，被包括Python在内的众多语言采用。</p>
 </blockquote>
 <h4 id="使用json-dump-和-json-load"><a href="#使用json-dump-和-json-load" class="headerlink" title="使用json.dump()和 json.load()"></a>使用json.dump()和 json.load()</h4><p>对于用户生成的数据，使用json保存它们大有裨益，因为如果不以某种方式进行存储，等程 序停止运行时用户的信息将丢失。。下面来看一个这样的例子：用户首次运行程序时被提示输入自己的名字，这样再次运行程序时就记住他了。</p>
-<pre class="line-numbers language-python" data-language="python"><code class="language-python">filename &#x3D; &#39;username.json&#39; 
-try: 
-    with open(filename) as f_obj: 
-        username &#x3D; json.load(f_obj) 
-except FileNotFoundError: 
-    username &#x3D; input(&quot;What is your name? &quot;) 
-    with open(filename, &#39;w&#39;) as f_obj: 
-        json.dump(username, f_obj) 
-        print(&quot;We&#39;ll remember you when you come back, &quot; + username + &quot;!&quot;) 
-else: 
-    print(&quot;Welcome back, &quot; + username + &quot;!&quot;)<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<pre class="line-numbers language-python" data-language="python"><code class="language-python">filename <span class="token operator">=</span> <span class="token string">'username.json'</span> 
+<span class="token keyword">try</span><span class="token punctuation">:</span> 
+    <span class="token keyword">with</span> <span class="token builtin">open</span><span class="token punctuation">(</span>filename<span class="token punctuation">)</span> <span class="token keyword">as</span> f_obj<span class="token punctuation">:</span> 
+        username <span class="token operator">=</span> json<span class="token punctuation">.</span>load<span class="token punctuation">(</span>f_obj<span class="token punctuation">)</span> 
+<span class="token keyword">except</span> FileNotFoundError<span class="token punctuation">:</span> 
+    username <span class="token operator">=</span> <span class="token builtin">input</span><span class="token punctuation">(</span><span class="token string">"What is your name? "</span><span class="token punctuation">)</span> 
+    <span class="token keyword">with</span> <span class="token builtin">open</span><span class="token punctuation">(</span>filename<span class="token punctuation">,</span> <span class="token string">'w'</span><span class="token punctuation">)</span> <span class="token keyword">as</span> f_obj<span class="token punctuation">:</span> 
+        json<span class="token punctuation">.</span>dump<span class="token punctuation">(</span>username<span class="token punctuation">,</span> f_obj<span class="token punctuation">)</span> 
+        <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"We'll remember you when you come back, "</span> <span class="token operator">+</span> username <span class="token operator">+</span> <span class="token string">"!"</span><span class="token punctuation">)</span> 
+<span class="token keyword">else</span><span class="token punctuation">:</span> 
+    <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"Welcome back, "</span> <span class="token operator">+</span> username <span class="token operator">+</span> <span class="token string">"!"</span><span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 
 <h4 id="重构"><a href="#重构" class="headerlink" title="重构"></a>重构</h4><p>你经常会遇到这样的情况：代码能够正确地运行，但可做进一步的改进——将代码划分为 一系列完成具体工作的函数。这样的过程被称为重构。重构让代码更清晰、更易于理解、更容易扩展。</p>
 <ul>
@@ -2845,11 +2845,11 @@ else:
       <i class="fa-solid fa-bookmark fa-fw" aria-hidden="true"></i><span>相关文章</span>
     </section>
     <section class='body'>
-      <div class="vlts-rps"><a class="item" href="\2024\09\27\blender-parts-drop-dataset\" title="blender小零件下落场景构建，以及图片自动生成python实现" rel="bookmark "><img src="https://raw.githubusercontent.com/conf-haolee/Images/master/uPic/b615e75751a43d5acab43b14f849b749.png" class="lazyload" data-srcset="https://raw.githubusercontent.com/conf-haolee/Images/master/uPic/b615e75751a43d5acab43b14f849b749.png" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" /><span class="title">blender小零件下落场景构建，以及图片自动生成python实现</span><span class="excerpt">
+      <div class="vlts-rps"><a class="item" href="/2024/09/27/blender-parts-drop-dataset/" title="blender小零件下落场景构建，以及图片自动生成python实现" rel="bookmark "><img src="https://raw.githubusercontent.com/conf-haolee/Images/master/uPic/b615e75751a43d5acab43b14f849b749.png" class="lazyload" data-srcset="https://raw.githubusercontent.com/conf-haolee/Images/master/uPic/b615e75751a43d5acab43b14f849b749.png" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" /><span class="title">blender小零件下落场景构建，以及图片自动生成python实现</span><span class="excerpt">
 
-</span></a><a class="item" href="\2024\11\20\blender-seal-rendering-dataset\" title="利用blender python自动渲染密封圈下落场景图片【bpy生成仿真图片数据集】" rel="bookmark "><img src="https://raw.githubusercontent.com/conf-haolee/Images/master/PicGoImg/202411201721298.png" class="lazyload" data-srcset="https://raw.githubusercontent.com/conf-haolee/Images/master/PicGoImg/202411201721298.png" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" /><span class="title">利用blender python自动渲染密封圈下落场景图片【bpy生成仿真图片数据集】</span><span class="excerpt"></span></a><a class="item" href="\2024\09\27\research-blender-parts-drop\" title="blender小零件下落场景构建，以及图片自动生成python实现" rel="bookmark "><img src="https://raw.githubusercontent.com/conf-haolee/Images/master/uPic/b615e75751a43d5acab43b14f849b749.png" class="lazyload" data-srcset="https://raw.githubusercontent.com/conf-haolee/Images/master/uPic/b615e75751a43d5acab43b14f849b749.png" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" /><span class="title">blender小零件下落场景构建，以及图片自动生成python实现</span><span class="excerpt">
+</span></a><a class="item" href="/2024/11/20/blender-seal-rendering-dataset/" title="利用blender python自动渲染密封圈下落场景图片【bpy生成仿真图片数据集】" rel="bookmark "><img src="https://raw.githubusercontent.com/conf-haolee/Images/master/PicGoImg/202411201721298.png" class="lazyload" data-srcset="https://raw.githubusercontent.com/conf-haolee/Images/master/PicGoImg/202411201721298.png" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" /><span class="title">利用blender python自动渲染密封圈下落场景图片【bpy生成仿真图片数据集】</span><span class="excerpt"></span></a><a class="item" href="/2024/09/27/research-blender-parts-drop/" title="blender小零件下落场景构建，以及图片自动生成python实现" rel="bookmark "><img src="https://raw.githubusercontent.com/conf-haolee/Images/master/uPic/b615e75751a43d5acab43b14f849b749.png" class="lazyload" data-srcset="https://raw.githubusercontent.com/conf-haolee/Images/master/uPic/b615e75751a43d5acab43b14f849b749.png" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" /><span class="title">blender小零件下落场景构建，以及图片自动生成python实现</span><span class="excerpt">
 
-</span></a><a class="item" href="\2021\10\31\linux-common-commands\" title="Linux 常用命令速查" rel="bookmark "><img src="https://gcore.jsdelivr.net/gh/MHG-LAB/cron@gh-pages/bing/bing.jpg" class="lazyload" data-srcset="https://gcore.jsdelivr.net/gh/MHG-LAB/cron@gh-pages/bing/bing.jpg" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" /><span class="title">Linux 常用命令速查</span><span class="excerpt">Linux 命令行速查表</span></a></div></section></div>
+</span></a><a class="item" href="/2021/10/31/linux-common-commands/" title="Linux 常用命令速查" rel="bookmark "><img src="https://gcore.jsdelivr.net/gh/MHG-LAB/cron@gh-pages/bing/bing.jpg" class="lazyload" data-srcset="https://gcore.jsdelivr.net/gh/MHG-LAB/cron@gh-pages/bing/bing.jpg" srcset="data:image/gif;base64,R0lGODlhAQABAIAAAP///////yH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" /><span class="title">Linux 常用命令速查</span><span class="excerpt">Linux 命令行速查表</span></a></div></section></div>
       
       <!-- 版权声明组件 -->
       
@@ -2863,7 +2863,7 @@ else:
                 
               
                 
-                  <p>本文永久链接是：<a href="https://www.cvhao.top/2021/10/15/python-basics/">https://www.cvhao.top/2021/10/15/python-basics/</a></p>
+                  <p>本文永久链接是：<a href="https://conf-haolee.github.io/2021/10/15/python-basics/">https://conf-haolee.github.io/2021/10/15/python-basics/</a></p>
                 
               
             </blockquote>
@@ -2882,10 +2882,10 @@ else:
     <div class='new-meta-box'>
       
         
-          <div class="new-meta-item date" itemprop="dateModified" datetime="2026-09-08T15:10:31+08:00">
+          <div class="new-meta-item date" itemprop="dateModified" datetime="2026-12-25T09:01:03+00:00">
   <a class='notlink'>
     <i class="fa-solid fa-edit fa-fw" aria-hidden="true"></i>
-    <p>更新于：2026年9月8日</p>
+    <p>更新于：2026年12月25日</p>
   </a>
 </div>
 
@@ -2911,7 +2911,7 @@ else:
       
         <a class="-mob-share-qq" title="" rel="external nofollow noopener noreferrer noopener"
           
-          target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=https://www.cvhao.top/2021/10/15/python-basics/&title=python 语言基础 - cvhao's library&summary=Python 是一门优雅而健壮的编程语言，它继承了传统编译语言的强大性和通用性，同时也借鉴了脚本语言和解释语言的易用性。"
+          target="_blank" href="http://connect.qq.com/widget/shareqq/index.html?url=https://conf-haolee.github.io/2021/10/15/python-basics/&title=python 语言基础 - cvhao's library&summary=Python 是一门优雅而健壮的编程语言，它继承了传统编译语言的强大性和通用性，同时也借鉴了脚本语言和解释语言的易用性。"
           
           >
           
@@ -2923,7 +2923,7 @@ else:
       
         <a class="-mob-share-qzone" title="" rel="external nofollow noopener noreferrer noopener"
           
-          target="_blank" href="https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=https://www.cvhao.top/2021/10/15/python-basics/&title=python 语言基础 - cvhao's library&summary=Python 是一门优雅而健壮的编程语言，它继承了传统编译语言的强大性和通用性，同时也借鉴了脚本语言和解释语言的易用性。"
+          target="_blank" href="https://sns.qzone.qq.com/cgi-bin/qzshare/cgi_qzshare_onekey?url=https://conf-haolee.github.io/2021/10/15/python-basics/&title=python 语言基础 - cvhao's library&summary=Python 是一门优雅而健壮的编程语言，它继承了传统编译语言的强大性和通用性，同时也借鉴了脚本语言和解释语言的易用性。"
           
           >
           
@@ -2935,7 +2935,7 @@ else:
       
         <a class="-mob-share-weibo" title="" rel="external nofollow noopener noreferrer noopener"
           
-          target="_blank" href="http://service.weibo.com/share/share.php?url=https://www.cvhao.top/2021/10/15/python-basics/&title=python 语言基础 - cvhao's library&summary=Python 是一门优雅而健壮的编程语言，它继承了传统编译语言的强大性和通用性，同时也借鉴了脚本语言和解释语言的易用性。"
+          target="_blank" href="http://service.weibo.com/share/share.php?url=https://conf-haolee.github.io/2021/10/15/python-basics/&title=python 语言基础 - cvhao's library&summary=Python 是一门优雅而健壮的编程语言，它继承了传统编译语言的强大性和通用性，同时也借鉴了脚本语言和解释语言的易用性。"
           
           >
           
@@ -3702,7 +3702,7 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
 </script>
 
 
-  <script type="application/ld+json">[{"@context":"http://schema.org","@type":"Organization","name":"cvhao's library","url":"https://www.cvhao.top/","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},{"@context":"http://schema.org","@type":"Person","name":"haolee","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://www.cvhao.top/","sameAs":["https://github.com/volantis-x"],"description":"haolees blogs"},{"@context":"http://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https://www.cvhao.top/","name":"cvhao's library"}},{"@type":"ListItem","position":2,"item":{"@id":"https://www.cvhao.top/categories/学习/","name":"学习"}},{"@type":"ListItem","position":3,"item":{"@id":"https://www.cvhao.top//2021/10/15/python-basics/","name":"python 语言基础"}}]},{"@context":"http://schema.org","@type":"WebSite","name":"cvhao's library","url":"https://www.cvhao.top/","keywords":null,"description":"haolees blogs","author":{"@type":"Person","name":"haolee","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://www.cvhao.top/","description":"haolees blogs"},"publisher":{"@type":"Organization","name":"cvhao's library","url":"https://www.cvhao.top/","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},"potentialAction":{"@type":"SearchAction","name":"Site Search","target":{"@type":"EntryPoint","urlTemplate":"https://www.cvhao.top?s={search_term_string}"},"query-input":"required name=search_term_string"}},{"@context":"http://schema.org","@type":"BlogPosting","headline":"python 语言基础","description":"Python 是一门优雅而健壮的编程语言，它继承了传统编译语言的强大性和通用性，同时也借鉴了脚本语言和解释语言的易用性。","inLanguage":"zh-CN","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.cvhao.top/2021/10/15/python-basics/"},"author":{"@type":"Person","name":"haolee","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://www.cvhao.top/"},"publisher":{"@type":"Organization","name":"cvhao's library","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},"url":"https://www.cvhao.top/2021/10/15/python-basics/","wordCount":60,"datePublished":"2021-10-14T16:00:00.000Z","dateModified":"2026-09-08T07:10:31.615Z","articleSection":"学习","keywords":"python,json","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}}]</script>
+  <script type="application/ld+json">[{"@context":"http://schema.org","@type":"Organization","name":"cvhao's library","url":"https://conf-haolee.github.io/","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},{"@context":"http://schema.org","@type":"Person","name":"haolee","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://conf-haolee.github.io/","sameAs":["https://github.com/volantis-x"],"description":"haolees blogs"},{"@context":"http://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@id":"https://conf-haolee.github.io/","name":"cvhao's library"}},{"@type":"ListItem","position":2,"item":{"@id":"https://conf-haolee.github.io/categories/学习/","name":"学习"}},{"@type":"ListItem","position":3,"item":{"@id":"https://conf-haolee.github.io//2021/10/15/python-basics/","name":"python 语言基础"}}]},{"@context":"http://schema.org","@type":"WebSite","name":"cvhao's library","url":"https://conf-haolee.github.io/","keywords":null,"description":"haolees blogs","author":{"@type":"Person","name":"haolee","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://conf-haolee.github.io/","description":"haolees blogs"},"publisher":{"@type":"Organization","name":"cvhao's library","url":"https://conf-haolee.github.io/","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},"potentialAction":{"@type":"SearchAction","name":"Site Search","target":{"@type":"EntryPoint","urlTemplate":"https://conf-haolee.github.io?s={search_term_string}"},"query-input":"required name=search_term_string"}},{"@context":"http://schema.org","@type":"BlogPosting","headline":"python 语言基础","description":"Python 是一门优雅而健壮的编程语言，它继承了传统编译语言的强大性和通用性，同时也借鉴了脚本语言和解释语言的易用性。","inLanguage":"zh-CN","mainEntityOfPage":{"@type":"WebPage","@id":"https://conf-haolee.github.io/2021/10/15/python-basics/"},"author":{"@type":"Person","name":"haolee","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png"},"url":"https://conf-haolee.github.io/"},"publisher":{"@type":"Organization","name":"cvhao's library","logo":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}},"url":"https://conf-haolee.github.io/2021/10/15/python-basics/","wordCount":60,"datePublished":"2021-10-14T16:00:00.000Z","dateModified":"2026-12-25T09:01:03.172Z","articleSection":"学习","keywords":"python,json","image":{"@type":"ImageObject","url":"https://unpkg.com/volantis-static@0.0.1660614606622/media/org.volantis/blog/favicon/android-chrome-192x192.png","width":192,"height":192}}]</script>
 
 
 
@@ -3710,35 +3710,7 @@ window.matchMedia('(prefers-color-scheme: light)').addListener(darkModelListener
     <!-- import body_end begin-->
     <!-- import body_end end-->
     <!-- Custom Files bodyEnd begin-->
-    <link rel="stylesheet" href="/css/style.css?v=codeblocks-20260903-fix2">
-<button class="cvh-export-pdf" type="button" aria-label="Export current article as PDF">Export PDF</button>
-<script>
-  (function () {
-    var post = document.querySelector('#post.article');
-    var button = document.querySelector('.cvh-export-pdf');
-    if (!post || !button) {
-      if (button) button.remove();
-      return;
-    }
-
-    if (!post.querySelector('.cvh-print-source')) {
-      var source = document.createElement('div');
-      source.className = 'cvh-print-source';
-      source.innerHTML = '<div>Author: cvhao</div><div>source: www.cvhao.top</div>';
-      post.appendChild(source);
-    }
-
-    button.addEventListener('click', function () {
-      document.documentElement.classList.add('cvh-printing');
-      window.print();
-    });
-
-    window.addEventListener('afterprint', function () {
-      document.documentElement.classList.remove('cvh-printing');
-    });
-  })();
-</script>
-
+    
     <!-- Custom Files bodyEnd end-->
   </body>
 </html>
